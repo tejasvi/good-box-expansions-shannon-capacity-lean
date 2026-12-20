@@ -6,30 +6,36 @@ numbers in the table below refer to the paper's `main.tex`. The Lean project is 
 below are relative to `lean/`.
 
 ## 1. Summary
-- **Formalized:** all twenty-one numbered theorems, lemmas, propositions, and corollaries of Sections 2–6:
-  - Section 2: Lemma 2.2 (`lem:comp`), Proposition 2.3 (`prop:psi-mt`), Theorem 2.4 (`thm:zhu-main`, parts (1)–(3)
-    and the general Abel-summation certificate of part (4)), and Corollary 2.5 (`cor:zhu-excess`);
-  - Section 3: Lemma 3.2 (`lem:bracelet-lift`), Lemma 3.4 (`lem:torus-emb`), Theorem 3.5 (`thm:finite-power`),
-    Corollary 3.6 (`cor:strict-attained`), Corollary 3.7 (`cor:dichotomy`), Corollary 3.8
-    (`cor:closed-nonattain`), and Proposition 3.9 (`prop:c5-line`);
+- **Formalized:** all twenty-one numbered theorems, lemmas, propositions, and corollaries of Sections 2–6, plus
+  five additional certified bounds, remarks, and inline comparison theorems (twenty-six theorems in total):
+  - Section 2: Lemma 2.2 (`lem:comp`), Proposition 2.3 (`prop:psi-mt`), Theorem 2.4 (`thm:zhu-main`, all four
+    parts including exact `d_7 = 18` and kernel-certified rational bounds `g_n^{(2)}(1) < (9/10) r_n` for `n ≥ 121`
+    and `d_n ≤ (9374870000731/10610272491227) r_n < 0.8836 r_n` for `n ≥ 3000`), Corollary 2.5 (`cor:zhu-excess`,
+    including `n ≥ 3000` excess `> 2^{0.116 r_n}`), and Remark 2.6 (`rem:zhu-limits`, `d_n > r_n / 2` and tight
+    slope `2t/(t − 1)`);
+  - Section 3: Lemma 3.2 (`lem:bracelet-lift`), Remark 3.3 (`rem:lx`, Luo–Xu diameter Ramsey bound `L_r(d) ≥ n`),
+    Lemma 3.4 (`lem:torus-emb`), Theorem 3.5 (`thm:finite-power`), Corollary 3.6 (`cor:strict-attained` plus
+    Lovász's `Θ(C_5) = √5` and decreasing rational sequences `r_j ↘ a/b` from right-continuity), Corollary 3.7
+    (`cor:dichotomy`), Corollary 3.8 (`cor:closed-nonattain`), and Proposition 3.9 (`prop:c5-line`);
   - Section 4: Lemma 4.2 (`lem:kary-link`), Lemma 4.3 (`lem:kary-down`), Proposition 4.5 (`prop:kary-exp`), and
     Theorem 4.6 (`thm:kary-main`, all three parts including both explicit two-sided bounds on `log F_k(m)`);
-  - Section 5: Lemma 5.1 (`lem:p0-crit`), Theorem 5.2 (`thm:bpz-pert`, including all `2^d` principal minors), and
-    Corollary 5.3 (`cor:bpz-conj`, resolving both Buys–Polak–Zuiddam perturbation conjectures);
+  - Section 5: Lemma 5.1 (`lem:p0-crit`), Theorem 5.2 (`thm:bpz-pert`, including all `2^d` principal minors),
+    Corollary 5.3 (`cor:bpz-conj`), and both inline `[BPZ25, Theorem 1.7]` comparison theorems (after Theorem 4.6
+    and Corollary 5.3);
   - Section 6: Lemma 6.1 (`lem:tm-lex`), Theorem 6.2 (`thm:tm-group`), and Corollary 6.3 (`cor:tm-thresh`).
-- **Not formalized:** the concrete finite-table rational-arithmetic evaluations `λ_400 < 9/10`,
-  `λ_3000 < 0.8836`, and `121 ≤ n ≤ 500` DP checks in Theorem 2.4(4) (and the `n ≥ 3000` clause of Corollary 2.5
-  that depends on `λ_3000`), which are verified by exact rational arithmetic in the paper's ancillary Python
-  suite; the external right-continuity remark citing [dBBZ24, Theorem 3.7] at the end of Corollary 3.6; the
-  remarks (Remarks 2.6, 3.3, 6.4); the tables; and the inline numerical examples. See §4.
+- **Not formalized:** Remark 6.4 (external CaDiCaL SAT solver search), the paper's numerical tables (Tables 1 and
+  2), and the inline small-parameter examples. See §4.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`
   (`audit/AxiomsGoodBox.lean`). There is no `sorry`, no `axiom`, and no `native_decide`.
-- **No extra axiom and no external named premise** are used anywhere in the formalization: all twenty-one
-  theorems are self-contained proofs from Mathlib.
+- **No extra axiom** is used anywhere in the formalization. Twenty-five of the twenty-six theorems are completely
+  self-contained proofs from Mathlib with no external named premise; only `GoodBox.cor_strict_seq` (the final
+  clause of Corollary 3.6) takes the right-continuity of `q ↦ Θ(E_q)` on `ℚ_{≥ 2}` cited from [dBBZ24,
+  Theorem 3.7] as an explicit hypothesis.
 
 ## 2. Theorem table
-Definitions and statements `stmt_*` live in `GoodBox/Spec.lean` (Sections 2, 4, 5, 6) and `GoodBox/Spec2.lean`
-(Section 3), with no proofs of the theorems. Proofs are assembled in `GoodBox/Main.lean` as `GoodBox.X : stmt_X`.
+Definitions and statements `stmt_*` live in `GoodBox/Spec.lean` (Sections 2, 4, 5, 6), `GoodBox/Spec2.lean`
+(Section 3), and `GoodBox/Spec3.lean` (certified bounds, remarks, and comparison theorems), with no proofs of the
+theorems. Proofs are assembled in `GoodBox/Main.lean` and `GoodBox/Main2.lean` as `GoodBox.X : stmt_X`.
 
 | Paper item | main.tex | Lean statement | Lean theorem | File |
 |---|---|---|---|---|
@@ -54,6 +60,11 @@ Definitions and statements `stmt_*` live in `GoodBox/Spec.lean` (Sections 2, 4, 
 | Lemma 6.1: lexicographic extremality of `U_k = (u_k ū_k)^∞` among anti-periodic bi-infinite binary words | 713–719 | `stmt_lem_tm_lex` | `GoodBox.lem_tm_lex` | `GoodBox/TMBasic.lean`, `TMLex.lean` |
 | Theorem 6.2: `\|G_{2^k}\| = 2^{2^k} + 1`, exact `L_∞` minimum distance `T_k + 1`, `Θ_grp > 2`, and strict monotonicity `λ_k = (T_k + 1)/(2^{2^k} + 1) ↑ τ_TM` | 735–751 | `stmt_thm_tm_group` | `GoodBox.thm_tm_group` | `GoodBox/TMLam.lean`, `TMReal.lean`, `TMGroup.lean` |
 | Corollary 6.3: for every rational `p/q > 1/τ_TM`, there exist `k ≥ 1` and `a/b = p/q` with `α_grp(E_{a/b}^{\boxtimes 2^k}) ≥ 2^{2^k} + 1` and `Θ_grp(E_{a/b}) > 2` | 767–773 | `stmt_cor_tm_thresh` | `GoodBox.cor_tm_thresh` | `GoodBox/TMGroup.lean` |
+| Theorem 2.4(4) concrete bounds & Corollary 2.5 (`n ≥ 3000`): exact `d_7 = 18`, `g_n^{(2)}(1) < (9/10) r_n` (`n ≥ 121`), `d_n ≤ (9374870000731/10610272491227) r_n < 0.8836 r_n` and excess `> 2^{0.116 r_n}` (`n ≥ 3000`) | 224–228, 270 | `stmt_thm_zhu_concrete` | `GoodBox.thm_zhu_concrete` | `GoodBox/ZhuReg.lean`, `ZhuCert.lean` |
+| Remark 2.6: `g_n(a) ≥ f_{n+1}(a + 1)`, `d_n > r_n / 2` (`n ≥ 2`), and tight asymptotic slope `(t − 1) c ≤ 2tm + t(t − 2)` of `c(m, t)` within the shift ansatz | 309–317 | `stmt_rem_zhu_limits` | `GoodBox.rem_zhu_limits` | `GoodBox/ZhuRem.lean` |
+| Remark 3.3 (Luo–Xu diameter Ramsey bound `L_r(d) ≥ n`): for every good box `B(n^d)` and `r ≥ 2`, `K_{r^d+1}` admits a `d`-edge-coloring in which every non-`r`-colorable monochromatic subgraph `H` on any vertex subset `S` is disconnected or has two vertices at walk distance `≥ n` | 360–362 | `stmt_rem_lx` | `GoodBox.rem_lx` | `GoodBox/RemLX.lean` |
+| Corollary 3.6, decreasing rational sequence: given right-continuity of `q ↦ Θ(E_q)` on `ℚ_{≥ 2}`, strictly decreasing sequences `r_j ↘ k` (`k ≥ 2`) and `r_j ↘ 5/2` along which `Θ(E_{r_j})` strictly decreases (proving Lovász's `Θ(C_5) = √5`) | 415–421 | `stmt_cor_strict_seq` | `GoodBox.cor_strict_seq` | `GoodBox/CorStrictSeq.lean` |
+| `[BPZ25, Theorem 1.7]` comparison theorems: no `[BPZ25, Thm 1.7]` tuple exceeds `M` on `(M, M + δ)` for `(M, δ) ∈ {(2, 1/2), (3, 1/4), (4, 1/4)}`, and `α_grp(E_{247/38}^{\boxtimes 3}) ≥ 247` (`247/38 = 13/2`) strictly exceeds every `[BPZ25, Thm 1.7]` bound `p^{1/n} ≤ 245^{1/3}` at `p/q ≤ 13/2` | 577, 695 | `stmt_bpz_thm17_gaps` | `GoodBox.bpz_thm17_gaps` | `GoodBox/BPZGapsPart1.lean`, `BPZGaps.lean` |
 
 ## 3. Encoding choices
 - **Graphs and strong products (`GoodBox/Spec.lean`):** `strongProdFam` defines `G_0 ⊠ ⋯ ⊠ G_{d-1}` on
@@ -84,18 +95,16 @@ Definitions and statements `stmt_*` live in `GoodBox/Spec.lean` (Sections 2, 4, 
   2^{-(n+1)}`, `tmVal k` is `T_k`, `tmWord k` is `(u_k ū_k)^∞` on `ℤ` via `Int.emod` (nonnegative modulo
   `2 · 2^k` for all `i : ℤ`), `rayLexLe` is `≤_lex` on right-infinite rays, and `tmSubgrp k` is
   `AddSubgroup.zmultiples (fun j => (2^j : ZMod (2^{2^k} + 1)))`.
+- **Certified bounds, remarks, and comparisons (`GoodBox/Spec3.lean`):** `stmt_rem_lx` quantifies over arbitrary
+  vertex subsets `S : Set (Fin (r ^ d + 1))` and subgraphs `H : SimpleGraph S` (avoiding spanning-subgraph
+  trivialization); `stmt_cor_strict_seq` quantifies over any right-continuous function `Θ : ℚ → ℝ` agreeing with
+  `shannonCap (fracGraph q.num.toNat q.den)` on `ℚ_{≥ 2}`; `bpz17Den`, `bpz17A`, `bpz17NumP`, `bpz17NumQ` encode
+  the exact `[BPZ25, Theorem 1.7]` rational pair `(p, q)` for `(n, k, b, r, s)`.
 
 ## 4. Not formalized
-- The concrete finite-range rational-arithmetic evaluations of the `M = 400` and `M = 3000` Abel-summation
-  policies (`λ_400 < 9/10`, `λ_3000 < 0.8836`) and the `121 ≤ n ≤ 500` DP table in Theorem 2.4(4) (and the
-  `n ≥ 3000` excess clause of Corollary 2.5 that relies on `λ_3000`); the general Abel-summation certificate of
-  Theorem 2.4(4) itself is formalized, and the finite numerical evaluations are verified in exact rational
-  arithmetic in the paper's ancillary Python suite.
-- The last clause of Corollary 3.6 extracting a strictly decreasing sequence `p_j / q_j ↘ a/b` from the external
-  right-continuity theorem [dBBZ24, Theorem 3.7]; the strict inequalities `Θ(E_{x'}^o) > Θ(E_x^o)`,
-  `Θ(E_{p/q}) > k`, and `Θ(E_{p/q}) > √5` are formalized in full.
-- The remarks (Remarks 2.6, 3.3, 6.4), the tables (Tables 1 and 2), and the inline numerical examples (such as
-  the parameter comparisons against [BPZ25, Theorem 1.7] after Theorem 4.6 and Corollary 5.3).
+- Remark 6.4 (external CaDiCaL SAT solver search for prime-order cyclic subgroups).
+- The numerical tables (Tables 1 and 2) and inline small-parameter examples (all general theorems and certified
+  bounds they illustrate are formalized).
 
 ## 5. Proof notes
 - **Section 2 (`GoodBox/Zhu*.lean`):** `ZhuComp` proves Lemma 2.2 by lifting a skeleton along `ψ`; `ZhuExp` proves
@@ -128,6 +137,16 @@ Definitions and statements `stmt_*` live in `GoodBox/Spec.lean` (Sections 2, 4, 
   proves `T_{k+1} = (T_k + 1)(2^{2^k} − 1)`, strict increase of `λ_k`, and `λ_k → τ_TM`; `TMReal`/`TMGroup`
   link `0.σ^j(W)` to `(2^j u mod N_k) / N_k`, prove Theorem 6.2, and transport `G_{2^k}` via `x ↦ px` for
   Corollary 6.3.
+- **Certified bounds, remarks, and comparisons (`GoodBox/ZhuRem.lean`, `ZhuReg.lean`, `ZhuCert.lean`,
+  `RemLX.lean`, `CorStrictSeq.lean`, `BPZGaps*.lean`):** `ZhuRem` proves Remark 2.6 by downward induction and
+  step chaining; `ZhuReg`/`ZhuCert` implement a base-`B` shifting-register arithmetic engine with proved soundness
+  invariants and verify exact `redD 7 = 18`, the `[121, 259]` DP sweep, and the exact Abel-summation certificates
+  at `M = 260` (`< 9/10`) and `M = 3000` (`9374870000731 / 10610272491227 < 0.8836`) by pure kernel `rfl`
+  (without `native_decide`); `RemLX` proves Remark 3.3 via an explicit `r`-coloring of any bead-deleted bracelet
+  graph and walk projection onto `C_{2n+1}`; `CorStrictSeq` gives a self-contained proof of Lovász's
+  `Θ(C_5) = √5` via an explicit `ℝ³` umbrella and tensor-power Bessel inequality, then extracts `r_j ↘ a`;
+  `BPZGapsPart1`/`BPZGaps` prove Part 1 algebraically and reduce Part 2 at `p/q ≤ 13/2` with `p^{1/n} > 6` to
+  the `23` tuples with `k b^{n-1} + s = 6` (`2 ≤ n ≤ 4`), verified by kernel `decide`.
 
 ## 6. Checks and audits
 - **Build:** the project is set up to build with `lake build` (default target `GoodBox`). The verification of this
@@ -135,6 +154,6 @@ Definitions and statements `stmt_*` live in `GoodBox/Spec.lean` (Sections 2, 4, 
   Lean 4 v4.35.0, the lakefile's options, and Mathlib v4.35.0 (pinned in `lean-toolchain` and
   `lake-manifest.json`); `lake` itself was not run in that check.
 - **Axioms:** `audit/AxiomsGoodBox.lean` (e.g. `lake env lean audit/AxiomsGoodBox.lean`) prints the axioms of all
-  twenty-one theorems and checks, by `example`, that each proves its statement.
-- **Audits:** independent reviews compared every statement with the paper (all twenty-one faithful; the encoding
+  twenty-six theorems and checks, by `example`, that each proves its statement.
+- **Audits:** independent reviews compared every statement with the paper (all twenty-six faithful; the encoding
   notes are in §3) and checked every proof, the composition of the final theorems, and their axioms.
