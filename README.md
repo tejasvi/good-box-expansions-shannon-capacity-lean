@@ -2,14 +2,23 @@
 
 **License:** Apache-2.0 (see `LICENSE`).
 
-This folder contains a Lean 4 formalization of all twenty-one numbered theorems, lemmas, propositions, and
-corollaries, plus five additional certified bounds, remarks, and comparison theorems (twenty-six theorems in
-total) of the paper above (Tejasvi Singh Tomar, 2026; Zenodo 10.5281/zenodo.25447052, concept
-10.5281/zenodo.25447051; aiXiv 2612.07814; Hexagon 2612.04819). Every proof uses **no extra axiom**, no `sorry`,
-no `axiom`, and no `native_decide` — depending only on `propext`, `Classical.choice`, and `Quot.sound` (twenty-five
-of the twenty-six theorems use no external named premise; only the decreasing-sequence remark of Corollary 3.6
-takes right-continuity of `q ↦ Θ(E_q)` on `ℚ_{≥ 2}` from [dBBZ24, Theorem 3.7] as a named premise). The formalized
-results are:
+This folder contains a Lean 4 formalization of all twenty-one numbered theorems, lemmas, propositions, and corollaries,
+plus five additional certified bounds, remarks, and comparison theorems (twenty-eight theorems in total, including two
+strengthened forms of the decreasing-sequence remark of Corollary 3.6) of the paper above (Tejasvi Singh Tomar, 2026;
+Zenodo 10.5281/zenodo.25447052, concept 10.5281/zenodo.25447051; aiXiv 2612.07814; Hexagon 2612.04819). Every proof uses
+**no extra axiom**, no `sorry`, no `axiom`, and no `native_decide` — depending only on `propext`, `Classical.choice`,
+and `Quot.sound` (the decreasing-sequence remark of Corollary 3.6, `GoodBox.cor_strict_seq`, takes right-continuity of
+`q ↦ Θ(E_q)` on `ℚ_{≥ 2}` from [dBBZ24, Theorem 3.7] as a named premise; its strengthened forms need no premise at the
+integers `k ≥ 2` (`GoodBox.cor_strict_seq_int`) and, at `5/2`, only right-continuity at `5/2` itself
+(`GoodBox.cor_strict_seq_52`); every other theorem uses no external named premise).
+
+**Changes from version 2:** the decreasing-sequence clause of Corollary 3.6 is now proved without the [dBBZ24, Theorem
+3.7] premise at every integer `k ≥ 2` (`GoodBox.cor_strict_seq_int`, from the bound `Θ(E_{p/q}) ≤ p/q` of a `q`-fold
+clique cover), and at `5/2` it now assumes right-continuity of `q ↦ Θ(E_q)` at `5/2` only (`GoodBox.cor_strict_seq_52`);
+the original statement `GoodBox.cor_strict_seq`, which assumes right-continuity on `ℚ_{≥ 2}`, is kept unchanged. The
+docstring citations of Corollary 3.6 now give its lines 415–421 of the paper's source.
+
+The formalized results are:
 - **Section 2 (higher-arity good-box expansions and doubly-exponential improvement over Zhu):**
   Lemma 2.2 (expansion composition), Proposition 2.3 (explicit `1 → (t + 2)` expansion `ψ_{m,t}` for all `t ≥ 2`
   and `m ≥ 1`), Theorem 2.4 (goodness of `B(n^{d_n})`, capacity and multicolor homomorphism Ramsey bounds,
@@ -25,7 +34,7 @@ results are:
   (finite-power strict increase on `E_x^o`, `E_{p/q}`, and `E_x^c`), Remark 3.3 (Luo–Xu diameter Ramsey bound
   `L_r(d) ≥ n` for every `r ≥ 2`), Corollary 3.6 (strict right-monotonicity at every point where `Θ` is attained
   at a finite power, including all integers `k ≥ 2` and `5/2`, plus Lovász's `Θ(C_5) = √5` and decreasing rational
-  sequences `r_j ↘ a/b` from right-continuity), Corollary 3.7
+  sequences `r_j ↘ a/b` from right-continuity, needed only at `5/2`), Corollary 3.7
   (constancy-interval dichotomy), Corollary 3.8 (non-attainment for closed circle graphs `E_x^c` for all `x > 2`,
   sharp at `x = 2`), and Proposition 3.9 (factor-of-5 cyclic-subgroup sharpening near `C_5`);
 - **Section 4 (`k`-ary good boxes and super-polynomial dimension reduction at all integers `k ≥ 2`):**
@@ -47,14 +56,15 @@ Not formalized are Remark 6.4 (external CaDiCaL SAT solver search), the paper's 
 and the inline small-parameter examples. The full inventory is **`FORMALIZATION.md`**.
 
 ## Layout
-- `lean/GoodBox/Spec.lean`, `Spec2.lean`, `Spec3.lean`: definitions and the statements `stmt_*` (no proofs).
+- `lean/GoodBox/Spec.lean`, `Spec2.lean`, `Spec3.lean`, `Spec4.lean`: definitions and the statements `stmt_*` (no
+  proofs).
 - `lean/GoodBox/ZhuComp.lean`, `ZhuExp.lean`, `ZhuRec.lean`, `ZhuMain.lean`, `ZhuExcess.lean`, `ZhuRem.lean`,
   `ZhuReg.lean`, `ZhuCert.lean`: Section 2 (Lemma 2.2, Proposition 2.3, Theorem 2.4 incl. certified concrete
   bounds, Corollary 2.5 incl. `n ≥ 3000`, Remark 2.6).
 - `lean/GoodBox/BraceletLift.lean`, `TorusEmbAux.lean`, `TorusEmb.lean`, `C5Line.lean`, `CircleCover.lean`,
-  `FinitePower.lean`, `CircleCors.lean`, `RemLX.lean`, `CorStrictSeq.lean`: Section 3 (Lemmas 3.2 and 3.4,
-  Remark 3.3, Theorem 3.5, Corollaries 3.6–3.8 incl. Lovász `Θ(C_5) = √5` and decreasing sequences,
-  Proposition 3.9).
+  `FinitePower.lean`, `CircleCors.lean`, `RemLX.lean`, `CorStrictSeq.lean`, `ArcFoldCover.lean`, `StrictSeqInt.lean`:
+  Section 3 (Lemmas 3.2 and 3.4, Remark 3.3, Theorem 3.5, Corollaries 3.6–3.8 incl. Lovász `Θ(C_5) = √5` and decreasing
+  sequences, Proposition 3.9).
 - `lean/GoodBox/KaryLink.lean`, `KaryExp.lean`, `KaryBounds.lean`, `KaryMain.lean`: Section 4 (Lemmas 4.2 and
   4.3, Proposition 4.5, Theorem 4.6).
 - `lean/GoodBox/BPZIndex.lean`, `BPZCrit.lean`, `BPZPoly.lean`, `BPZInv.lean`, `BPZMinors.lean`, `BPZMain.lean`,
@@ -62,8 +72,9 @@ and the inline small-parameter examples. The full inventory is **`FORMALIZATION.
   Theorem 1.7]` comparison theorems).
 - `lean/GoodBox/TMBasic.lean`, `TMLex.lean`, `TMLam.lean`, `TMReal.lean`, `TMGroup.lean`: Section 6 (Lemma 6.1,
   Theorem 6.2, Corollary 6.3).
-- `lean/GoodBox/Main.lean`, `Main2.lean` (imported by root `lean/GoodBox.lean`): assemble all twenty-six theorems.
-- `lean/audit/AxiomsGoodBox.lean`: `#print axioms` and identity `example` checks for all twenty-six theorems.
+- `lean/GoodBox/Main.lean`, `Main2.lean` (imported by the root `lean/GoodBox.lean`): assemble twenty-six theorems;
+  `StrictSeqInt.lean` (also imported by the root) proves the other two.
+- `lean/audit/AxiomsGoodBox.lean`: `#print axioms` and identity `example` checks for all twenty-eight theorems.
 
 ## Build and verify
 - Toolchain: Lean 4 v4.35.0 and Mathlib v4.35.0 (`lean/lean-toolchain`, `lean/lake-manifest.json`).

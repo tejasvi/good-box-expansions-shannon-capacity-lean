@@ -10,7 +10,7 @@ import GoodBox.Spec2
 Paper: "Higher-arity good-box expansions, strict right-monotonicity on circle and fraction graphs, and
 perturbed P_0-lattices for Shannon capacity" (Tejasvi Singh Tomar, 2026; Zenodo 10.5281/zenodo.25447052),
 Theorem 2.4(4) (`main.tex` l.225–228, 255–262), Corollary 2.5 (`n ≥ 3000`, l.270–271), Remark 2.6 (l.310–318),
-Remark 3.3 (l.363–365), Corollary 3.6 decreasing sequence (l.418–424), and the [BPZ25, Theorem 1.7]
+Remark 3.3 (l.363–365), Corollary 3.6 decreasing sequence (l.415–421), and the [BPZ25, Theorem 1.7]
 parameter-comparison proofs after Theorem 4.6 (l.582–583) and Corollary 5.3 (l.702–703).
 -/
 
@@ -53,7 +53,7 @@ def stmt_rem_lx : Prop :=
         ¬ Nonempty (H.Coloring (Fin r)) →
         ¬ H.Connected ∨ ∃ u v : S, ∀ p : H.Walk u v, n ≤ p.length
 
-/-- **Corollary 3.6, decreasing sequence** (l.418–424): given right-continuity of `q ↦ Θ(E_q)` on `ℚ_{≥ 2}`
+/-- **Corollary 3.6, decreasing sequence** (l.415–421): given right-continuity of `q ↦ Θ(E_q)` on `ℚ_{≥ 2}`
 (cited from [dBBZ24, Theorem 3.7]), for every integer `k ≥ 2` and for `5/2` there exists a strictly decreasing
 rational sequence `r_j ↘ a/b` along which `Θ(E_{r_j})` is strictly decreasing. -/
 def stmt_cor_strict_seq : Prop :=

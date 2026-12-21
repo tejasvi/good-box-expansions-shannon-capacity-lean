@@ -7,7 +7,7 @@ import GoodBox.CircleCors
 /-!
 # Corollary 3.6 decreasing rational sequence (`GoodBox.cor_strict_seq`)
 
-This file proves `GoodBox.cor_strict_seq : GoodBox.stmt_cor_strict_seq` (`main.tex` l.418–424):
+This file proves `GoodBox.cor_strict_seq : GoodBox.stmt_cor_strict_seq` (`main.tex` l.415–421):
 given right-continuity of `q ↦ Θ(E_q)` on `ℚ_{≥ 2}`, for every integer `k ≥ 2` and for `5 / 2`
 there exists a strictly decreasing rational sequence `r_j ↘ a / b` along which `Θ(E_{r_j})` is
 strictly decreasing.

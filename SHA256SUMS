@@ -1,7 +1,8 @@
-6e13054e48be581075d8ebef883ab382c31f57c2464e76a28e8c0dd78e7e0d85  ./FORMALIZATION.md
+e8801c886eec314d96429dda8bda567738b174f9b27ca1c704d34ad35eff1569  ./FORMALIZATION.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
-73db8621b655cb3c803c2357a5d3f5018b749fdd10971709a2c9c3e59d8870b2  ./README.md
-8a1f008b9730e9b1d7a1253ea0546a090bd67409c5e166a33f92a5b08f9c004a  ./lean/GoodBox.lean
+4835ba5c4c5801f408c5435b7063555f0be5e06268bd7dc6d1991b8c9d93684c  ./README.md
+5bfdb69f3f9a67928768d99e0635af7d62a079632a1cc934b4fab5268e4f8c86  ./lean/GoodBox.lean
+0bcf53b2b67707d72f8224519ea30da11e65449de186b82bd4a033e19e0a93c5  ./lean/GoodBox/ArcFoldCover.lean
 47c96c07d55d661211ea347b225418f596b2f709bfb38c422d5bba89d17ece0a  ./lean/GoodBox/BPZCrit.lean
 dfc628f458510582758747e406ddb47c3b024be5e79e0d2766d1be25d8e79e3a  ./lean/GoodBox/BPZGaps.lean
 2b7e07cb304b492fe9d00bb42d2fd75bc774e605bccb79b9fca51fb8c6a63d9a  ./lean/GoodBox/BPZGapsPart1.lean
@@ -14,7 +15,7 @@ ac3e9b3939ee356ac0179705f656a473a9b3e76fb2b31d950719d03678fe6e99  ./lean/GoodBox
 7933a014d59734bcdef2a274708723b9ad2350b13e1055aa5a7d6de79e893161  ./lean/GoodBox/C5Line.lean
 4b18cf53b046a4cc21e2d6c16037d77320a78234e49c42a83463297cf27ea4fe  ./lean/GoodBox/CircleCors.lean
 7e421c4a9767c8a14a55d2d1cd21b7cefd610399198c2333afc5a2c4e5afb16b  ./lean/GoodBox/CircleCover.lean
-b95e373c0d55339021f71cc900e0418afaa819faa733779005e8e52e2c385b13  ./lean/GoodBox/CorStrictSeq.lean
+26bd28187872b788032c5a92207c4ac2e706b79c057988b6d0eedcbab366021c  ./lean/GoodBox/CorStrictSeq.lean
 e910fddc509f3f31965fe92807da8996e126c08c84e863b9b4c4cdb0351d2aaa  ./lean/GoodBox/FinitePower.lean
 308df9d5f542dbbc00095087cf793e2d2e50d9397bbf8e149e562e4f6718f8e2  ./lean/GoodBox/KaryBounds.lean
 4b5ee3f4f977da48989a3dbeddb20fd094ab4a7746e87e728bf89c9628e3244c  ./lean/GoodBox/KaryExp.lean
@@ -25,7 +26,9 @@ ab52edce3d6a98423a728ed4579f3fa130fa8d590eb8e148f20387ee07dfa24a  ./lean/GoodBox
 0c94aae5833fa9c8289cd5b87f053f6a98749c9458838e18b2ef7eb6ed8ce827  ./lean/GoodBox/RemLX.lean
 a395d1c3f4ba137b8670a197c335ee4c742849bb7fce794053005e6c1b34e639  ./lean/GoodBox/Spec.lean
 0757904e537bb7804c80c785741a971f241b8abfa18f20db9e45f95726516796  ./lean/GoodBox/Spec2.lean
-50fa9837516b30dce93f6daec05e13a11d2b6d75880ff1bbeb4b5cb2297c74b1  ./lean/GoodBox/Spec3.lean
+4d30abdac00b5cae738c11b1f0dba1b63d22fe8d54f91d8d010832ac21cffe19  ./lean/GoodBox/Spec3.lean
+1f7e34c4c03eeecfde6ab640d351803c9836b05ecea33c464f8f26da7dfb7ac0  ./lean/GoodBox/Spec4.lean
+0d221976174d19d1f0465a922435d5df0069ffbe99c6c1281b61748cf1b3cd2c  ./lean/GoodBox/StrictSeqInt.lean
 ac633aa43f087f3d761e68989fa92baaa4c7e10d1ac145aceafae4441b0e0f69  ./lean/GoodBox/TMBasic.lean
 85ceb94e38574d6eb99e7e7b55767f0cef5df65f9a659156a81eb19aaa11acb3  ./lean/GoodBox/TMGroup.lean
 38b3c5dc7ad08f0d9715cf948ed9ccebe7fe7985df894e4f06061e4403f249fe  ./lean/GoodBox/TMLam.lean
@@ -41,7 +44,7 @@ bdbe46d9b8aaaf6e8e6a14006cf33b790a8211721be0227a0d2824e0ff8c8e74  ./lean/GoodBox
 3dabbb685e0157c01a8fc99c1740975d8230c4c94569646b34333348887d276a  ./lean/GoodBox/ZhuRec.lean
 989004d061d0569b12a25ad261e7b538564c87ab80026f763f5d3a81a3d26c94  ./lean/GoodBox/ZhuReg.lean
 20948896abef7da9c2562ff98b7b875875e1fbb210a4ce5b9a805856f8e10208  ./lean/GoodBox/ZhuRem.lean
-bc448f00d49ff20d8ffc56787fadcfbb284a0b98aba13ff0079adcf700a9db5a  ./lean/audit/AxiomsGoodBox.lean
+943fa3923c5b7a8aaf289e0585e209f1e472a548411bb1104df4b280313300ac  ./lean/audit/AxiomsGoodBox.lean
 34b19aaa3b491d7b40bb55c0c8952acf2dc135e877a1a47496aa1eedd3018899  ./lean/lake-manifest.json
 c1b080f97f0679e276b0f9e15d7e2f14e8d4c72e7ab67dfb879f3a4e957382b1  ./lean/lakefile.toml
 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  ./lean/lean-toolchain

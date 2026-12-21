@@ -6,8 +6,9 @@ numbers in the table below refer to the paper's `main.tex`. The Lean project is 
 below are relative to `lean/`.
 
 ## 1. Summary
-- **Formalized:** all twenty-one numbered theorems, lemmas, propositions, and corollaries of Sections 2–6, plus
-  five additional certified bounds, remarks, and inline comparison theorems (twenty-six theorems in total):
+- **Formalized:** all twenty-one numbered theorems, lemmas, propositions, and corollaries of Sections 2–6, plus five
+  additional certified bounds, remarks, and inline comparison theorems (twenty-eight theorems in total, including two
+  strengthened forms of the decreasing-sequence remark of Corollary 3.6):
   - Section 2: Lemma 2.2 (`lem:comp`), Proposition 2.3 (`prop:psi-mt`), Theorem 2.4 (`thm:zhu-main`, all four
     parts including exact `d_7 = 18` and kernel-certified rational bounds `g_n^{(2)}(1) < (9/10) r_n` for `n ≥ 121`
     and `d_n ≤ (9374870000731/10610272491227) r_n < 0.8836 r_n` for `n ≥ 3000`), Corollary 2.5 (`cor:zhu-excess`,
@@ -27,15 +28,19 @@ below are relative to `lean/`.
   2), and the inline small-parameter examples. See §4.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`
   (`audit/AxiomsGoodBox.lean`). There is no `sorry`, no `axiom`, and no `native_decide`.
-- **No extra axiom** is used anywhere in the formalization. Twenty-five of the twenty-six theorems are completely
-  self-contained proofs from Mathlib with no external named premise; only `GoodBox.cor_strict_seq` (the final
-  clause of Corollary 3.6) takes the right-continuity of `q ↦ Θ(E_q)` on `ℚ_{≥ 2}` cited from [dBBZ24,
-  Theorem 3.7] as an explicit hypothesis.
+- **No extra axiom** is used anywhere in the formalization. Twenty-six of the twenty-eight theorems are completely
+  self-contained proofs from Mathlib with no external named premise. The decreasing-sequence clause of Corollary 3.6 is
+  formalized in three forms: `GoodBox.cor_strict_seq` (kept unchanged from version 2) takes the right-continuity of
+  `q ↦ Θ(E_q)` on `ℚ_{≥ 2}` cited from [dBBZ24, Theorem 3.7] as an explicit hypothesis; `GoodBox.cor_strict_seq_int`
+  proves the clause at every integer `k ≥ 2` with no hypothesis (it uses `Θ(E_{p/q}) ≤ p/q`,
+  `GoodBox/ArcFoldCover.lean`); and `GoodBox.cor_strict_seq_52` proves the clause at `5/2` from right-continuity at
+  `5/2` alone.
 
 ## 2. Theorem table
 Definitions and statements `stmt_*` live in `GoodBox/Spec.lean` (Sections 2, 4, 5, 6), `GoodBox/Spec2.lean`
-(Section 3), and `GoodBox/Spec3.lean` (certified bounds, remarks, and comparison theorems), with no proofs of the
-theorems. Proofs are assembled in `GoodBox/Main.lean` and `GoodBox/Main2.lean` as `GoodBox.X : stmt_X`.
+(Section 3), `GoodBox/Spec3.lean` (certified bounds, remarks, and comparison theorems) and `GoodBox/Spec4.lean` (the
+strengthened decreasing-sequence clauses), with no proofs of the theorems. Proofs are assembled in `GoodBox/Main.lean`,
+`GoodBox/Main2.lean` and `GoodBox/StrictSeqInt.lean` as `GoodBox.X : stmt_X`.
 
 | Paper item | main.tex | Lean statement | Lean theorem | File |
 |---|---|---|---|---|
@@ -64,6 +69,8 @@ theorems. Proofs are assembled in `GoodBox/Main.lean` and `GoodBox/Main2.lean` a
 | Remark 2.6: `g_n(a) ≥ f_{n+1}(a + 1)`, `d_n > r_n / 2` (`n ≥ 2`), and tight asymptotic slope `(t − 1) c ≤ 2tm + t(t − 2)` of `c(m, t)` within the shift ansatz | 309–317 | `stmt_rem_zhu_limits` | `GoodBox.rem_zhu_limits` | `GoodBox/ZhuRem.lean` |
 | Remark 3.3 (Luo–Xu diameter Ramsey bound `L_r(d) ≥ n`): for every good box `B(n^d)` and `r ≥ 2`, `K_{r^d+1}` admits a `d`-edge-coloring in which every non-`r`-colorable monochromatic subgraph `H` on any vertex subset `S` is disconnected or has two vertices at walk distance `≥ n` | 360–362 | `stmt_rem_lx` | `GoodBox.rem_lx` | `GoodBox/RemLX.lean` |
 | Corollary 3.6, decreasing rational sequence: given right-continuity of `q ↦ Θ(E_q)` on `ℚ_{≥ 2}`, strictly decreasing sequences `r_j ↘ k` (`k ≥ 2`) and `r_j ↘ 5/2` along which `Θ(E_{r_j})` strictly decreases (proving Lovász's `Θ(C_5) = √5`) | 415–421 | `stmt_cor_strict_seq` | `GoodBox.cor_strict_seq` | `GoodBox/CorStrictSeq.lean` |
+| Corollary 3.6, decreasing rational sequences `r_j ↘ k` for every integer `k ≥ 2`, with no premise (right-continuity at the integers from `k ≤ Θ(E_q) ≤ q`) | 415–421 | `stmt_cor_strict_seq_int` | `GoodBox.cor_strict_seq_int` | `GoodBox/ArcFoldCover.lean`, `GoodBox/StrictSeqInt.lean` |
+| Corollary 3.6, decreasing rational sequence `r_j ↘ 5/2`, from right-continuity of `q ↦ Θ(E_q)` at `5/2` only | 415–421 | `stmt_cor_strict_seq_52` | `GoodBox.cor_strict_seq_52` | `GoodBox/StrictSeqInt.lean` |
 | `[BPZ25, Theorem 1.7]` comparison theorems: no `[BPZ25, Thm 1.7]` tuple exceeds `M` on `(M, M + δ)` for `(M, δ) ∈ {(2, 1/2), (3, 1/4), (4, 1/4)}`, and `α_grp(E_{247/38}^{\boxtimes 3}) ≥ 247` (`247/38 = 13/2`) strictly exceeds every `[BPZ25, Thm 1.7]` bound `p^{1/n} ≤ 245^{1/3}` at `p/q ≤ 13/2` | 577, 695 | `stmt_bpz_thm17_gaps` | `GoodBox.bpz_thm17_gaps` | `GoodBox/BPZGapsPart1.lean`, `BPZGaps.lean` |
 
 ## 3. Encoding choices
@@ -100,6 +107,10 @@ theorems. Proofs are assembled in `GoodBox/Main.lean` and `GoodBox/Main2.lean` a
   trivialization); `stmt_cor_strict_seq` quantifies over any right-continuous function `Θ : ℚ → ℝ` agreeing with
   `shannonCap (fracGraph q.num.toNat q.den)` on `ℚ_{≥ 2}`; `bpz17Den`, `bpz17A`, `bpz17NumP`, `bpz17NumQ` encode
   the exact `[BPZ25, Theorem 1.7]` rational pair `(p, q)` for `(n, k, b, r, s)`.
+
+- **Strengthened decreasing-sequence clauses (`GoodBox/Spec4.lean`):** `stmt_cor_strict_seq_int` and
+  `stmt_cor_strict_seq_52` write `Θ(E_q)` directly as `shannonCap (fracGraph q.num.toNat q.den)`, which is equivalent to
+  the form of `stmt_cor_strict_seq` because `Θ` is evaluated only at rationals `≥ 2`.
 
 ## 4. Not formalized
 - Remark 6.4 (external CaDiCaL SAT solver search for prime-order cyclic subgroups).
@@ -154,6 +165,6 @@ theorems. Proofs are assembled in `GoodBox/Main.lean` and `GoodBox/Main2.lean` a
   Lean 4 v4.35.0, the lakefile's options, and Mathlib v4.35.0 (pinned in `lean-toolchain` and
   `lake-manifest.json`); `lake` itself was not run in that check.
 - **Axioms:** `audit/AxiomsGoodBox.lean` (e.g. `lake env lean audit/AxiomsGoodBox.lean`) prints the axioms of all
-  twenty-six theorems and checks, by `example`, that each proves its statement.
-- **Audits:** independent reviews compared every statement with the paper (all twenty-six faithful; the encoding
+  twenty-eight theorems and checks, by `example`, that each proves its statement.
+- **Audits:** independent reviews compared every statement with the paper (all twenty-eight faithful; the encoding
   notes are in §3) and checked every proof, the composition of the final theorems, and their axioms.

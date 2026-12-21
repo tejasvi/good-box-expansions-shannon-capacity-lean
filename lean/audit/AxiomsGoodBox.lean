@@ -1,7 +1,7 @@
-import GoodBox.Main2
+import GoodBox
 
 /-!
-# Axioms and statement checks for all 26 formalized results of the Shannon-capacity good-box paper
+# Axioms and statement checks for all 28 formalized results of the Shannon-capacity good-box paper
 -/
 
 #print axioms GoodBox.lem_comp
@@ -30,6 +30,8 @@ import GoodBox.Main2
 #print axioms GoodBox.rem_lx
 #print axioms GoodBox.cor_strict_seq
 #print axioms GoodBox.bpz_thm17_gaps
+#print axioms GoodBox.cor_strict_seq_int
+#print axioms GoodBox.cor_strict_seq_52
 
 example : GoodBox.stmt_lem_comp := GoodBox.lem_comp
 example : GoodBox.stmt_prop_psi_mt := GoodBox.prop_psi_mt
@@ -57,3 +59,5 @@ example : GoodBox.stmt_rem_zhu_limits := GoodBox.rem_zhu_limits
 example : GoodBox.stmt_rem_lx := GoodBox.rem_lx
 example : GoodBox.stmt_cor_strict_seq := GoodBox.cor_strict_seq
 example : GoodBox.stmt_bpz_thm17_gaps := GoodBox.bpz_thm17_gaps
+example : GoodBox.stmt_cor_strict_seq_int := GoodBox.cor_strict_seq_int
+example : GoodBox.stmt_cor_strict_seq_52 := GoodBox.cor_strict_seq_52
